@@ -1,0 +1,53 @@
+{
+  "inbounds": [
+    {
+      "tag": "tproxy",
+      "protocol": "dokodemo-door",
+      "port": 10085,
+      "settings": {
+        "network": "tcp,udp",
+        "followRedirect": true
+      },
+      "streamSettings": {
+        "sockopt": { "tproxy": "tproxy" }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "xhttp",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "XRAY_SERVER",
+            "port": XRAY_PORT,
+            "users": [ { "id": "XRAY_UUID", "flow": "xtls-rprx-vision" } ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "splithttp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "XRAY_SERVER_NAME",
+          "publicKey": "XRAY_PUBLIC_KEY",
+          "fingerprint": "chrome",
+          "shortId": "",
+          "spiderX": ""
+        },
+        "xhttpSettings": {
+          "host": "XRAY_SERVER_NAME",
+          "path": "XRAY_PATH",
+          "mode": "auto"
+        }
+      }
+    },
+    { "protocol": "freedom", "tag": "direct" }
+  ],
+  "routing": {
+    "rules": [
+      { "type": "field", "ip": ["XRAY_SERVER_IP"], "outboundTag": "direct" }
+    ]
+  }
+}
